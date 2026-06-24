@@ -1,0 +1,5 @@
+cloud:
+  provider: azure
+  azure:
+    storage-connection-string: "${AZURE_STORAGE_CONNECTION_STRING}"
+    service-bus-connection-string: "${AZURE_SERVICEBUS_CONNECTION_STRING}"

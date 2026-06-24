@@ -1,0 +1,8 @@
+cloud:
+  provider: aws
+  aws:
+    region: us-east-1
+    topic-arns:
+      orders: "arn:aws:sns:us-east-1:123456789:orders-topic"
+    queue-urls:
+      tasks: "https://sqs.us-east-1.amazonaws.com/123456789/tasks-queue"

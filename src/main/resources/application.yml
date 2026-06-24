@@ -1,0 +1,44 @@
+# ============================================================
+# Cloud Provider Configuration
+# Change 'cloud.provider' to switch ALL services at once.
+# Supported: aws | azure | local
+# ============================================================
+
+cloud:
+  provider: local   # <-- Change this one property to switch providers
+
+  # --- AWS Configuration ---
+  aws:
+    region: us-east-1
+    topic-arns:
+      orders: "arn:aws:sns:us-east-1:123456789:orders-topic"
+      notifications: "arn:aws:sns:us-east-1:123456789:notifications-topic"
+    queue-urls:
+      tasks: "https://sqs.us-east-1.amazonaws.com/123456789/tasks-queue"
+      dlq: "https://sqs.us-east-1.amazonaws.com/123456789/tasks-dlq"
+
+  # --- Azure Configuration ---
+  azure:
+    storage-connection-string: "DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=..."
+    service-bus-connection-string: "Endpoint=sb://mybus.servicebus.windows.net/;SharedAccessKeyName=..."
+
+  # --- Local / On-Prem Configuration ---
+  local:
+    storage-root-dir: "./data/storage"
+
+# --- Kafka (used when cloud.provider=local) ---
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: cloud-agnostic-app
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  # --- ActiveMQ (used when cloud.provider=local) ---
+  activemq:
+    broker-url: tcp://localhost:61616
+    user: admin
+    password: admin
